@@ -1,0 +1,16 @@
+name: swdn
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: swdn-frontend:latest
+    container_name: swdn-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+    environment:
+      BACKEND_URL: "${BACKEND_URL:-http://host.docker.internal:18080}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
